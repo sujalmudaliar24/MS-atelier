@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 
+const FONT = "'Cormorant Garamond', 'Cormorant', Georgia, serif"
+
 const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'Projects', path: '/projects' },
@@ -42,48 +44,65 @@ const Nav = () => {
 
     const logoStyle = {
         color: theme.primaryText,
-        fontSize: '1.4rem',
+        fontSize: '1.9rem',
         fontWeight: '700',
-        letterSpacing: '0.05em',
+        letterSpacing: '0.08em',
         textDecoration: 'none',
         userSelect: 'none',
+        fontFamily: FONT,
+        fontVariant: 'small-caps',
     }
 
     const linkStyle = (path) => ({
         color: isActive(path) ? theme.orangeText : theme.primaryText,
         textDecoration: 'none',
-        fontSize: '0.92rem',
+        fontSize: '1.05rem',
         fontWeight: isActive(path) ? '600' : '400',
+        letterSpacing: '0.08em',
         padding: '0.4rem 0.85rem',
         borderRadius: '6px',
         backgroundColor: isActive(path) ? `${theme.orangeBg}20` : 'transparent',
         transition: 'color 0.2s, background 0.2s',
         display: 'inline-block',
+        fontFamily: FONT,
+        fontVariant: 'small-caps',
     })
 
     const ctaStyle = {
         backgroundColor: theme.orangeBg,
         color: '#fff',
-        padding: '0.45rem 1.1rem',
+        padding: '0.45rem 1.3rem',
         borderRadius: '6px',
         fontWeight: '600',
-        fontSize: '0.92rem',
+        fontSize: '1.05rem',
+        letterSpacing: '0.1em',
         textDecoration: 'none',
         display: 'inline-block',
-        transition: 'opacity 0.2s',
+        transition: 'opacity 0.2s, transform 0.2s',
+        fontFamily: FONT,
+        fontVariant: 'small-caps',
     }
 
     const mobileLinkStyle = (path) => ({
         color: isActive(path) ? theme.orangeText : theme.primaryText,
         textDecoration: 'none',
-        fontSize: '1rem',
+        fontSize: '1.3rem',
         fontWeight: isActive(path) ? '600' : '400',
+        letterSpacing: '0.1em',
         padding: '0.6rem 0.5rem',
         display: 'block',
         borderRadius: '6px',
+        fontFamily: FONT,
+        fontVariant: 'small-caps',
     })
 
     return (
+        <>
+        {/* Cormorant Garamond — matches Home page display font */}
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&display=swap"
+            rel="stylesheet"
+        />
         <header style={navStyle}>
             <div style={innerStyle}>
                 {/* Logo */}
@@ -146,6 +165,7 @@ const Nav = () => {
         }
       `}</style>
         </header>
+        </>
     )
 }
 
